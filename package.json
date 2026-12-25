@@ -1,0 +1,20 @@
+{
+  "name": "magi-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tre IA a confronto sulla stessa domanda, in stile MAGI",
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "demo": "node demo/demo.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "dompurify": "^3.5.2",
+    "marked": "^18.4.4"
+  }
+}

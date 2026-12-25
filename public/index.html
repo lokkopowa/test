@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAGI System</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M9 3h14v10l-4 4h-6l-4-4zM2 17h8l4 5v7H2zM30 17h-8l-4 5v7h12z' fill='%2363c9b4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<p id="demo" hidden>Modalità demo: le risposte sono finte e sempre uguali, qualunque sia la domanda.</p>
+<main>
+  <section id="console" aria-label="Stato del sistema MAGI">
+    <div class="side left"><span class="jp" lang="ja" aria-hidden="true">提訴</span><p id="code">In attesa di una domanda</p></div>
+    <svg id="magi" viewBox="0 0 1000 620" role="img" aria-label="Balthasar-2 al centro, Casper-3 e Melchior-1 ai lati">
+      <g class="wires"><path d="M372 290 300 362M628 290l72 72M390 530h220"/></g>
+      <g class="unit" data-unit="balthasar">
+        <path d="M325 15h350v240l-80 80H405l-80-80z"/>
+        <text class="name" x="500" y="72">BALTHASAR·2</text>
+        <text class="model" x="500" y="108"></text>
+        <text class="kanji" x="500" y="215" lang="ja"></text><text class="state" x="500" y="275"></text>
+      </g>
+      <g class="unit" data-unit="casper">
+        <path d="M15 305h240l145 145v155H15z"/>
+        <text class="name" x="200" y="585">CASPER·3</text>
+        <text class="model" x="200" y="546"></text>
+        <text class="kanji" x="165" y="430" lang="ja"></text><text class="state" x="165" y="490"></text>
+      </g>
+      <g class="unit" data-unit="melchior">
+        <path d="M985 305H745L600 450v155h385z"/>
+        <text class="name" x="800" y="585">MELCHIOR·1</text>
+        <text class="model" x="800" y="546"></text>
+        <text class="kanji" x="835" y="430" lang="ja"></text><text class="state" x="835" y="490"></text>
+      </g>
+      <text class="logo" x="500" y="442">MAGI</text>
+    </svg>
+    <div class="side right"><span class="jp" lang="ja" aria-hidden="true">決議</span><p id="result" aria-live="polite">—</p></div>
+  </section>
+
+  <form id="form">
+    <label for="question">Domanda</label>
+    <textarea id="question" rows="3" required placeholder="Es. Conviene riscrivere il progetto da zero?"></textarea>
+    <div class="settings">
+      <fieldset data-unit="casper">
+        <legend>Casper-3</legend>
+        <label for="casper-provider">Servizio</label><select id="casper-provider"></select>
+        <label for="casper-model">Modello</label><input id="casper-model" list="casper-models" autocomplete="off" spellcheck="false"><datalist id="casper-models"></datalist>
+        <p class="hint" role="status"></p>
+      </fieldset>
+      <fieldset data-unit="balthasar">
+        <legend>Balthasar-2</legend>
+        <p class="fixed">Claude</p><p class="hint" id="claude-model"></p>
+        <label class="check"><input type="checkbox" id="synthesis" checked> Sintesi finale di Claude</label>
+        <label class="check"><input type="checkbox" id="personas"> Personalità dell’anime</label>
+      </fieldset>
+      <fieldset data-unit="melchior">
+        <legend>Melchior-1</legend>
+        <label for="melchior-provider">Servizio</label><select id="melchior-provider"></select>
+        <label for="melchior-model">Modello</label><input id="melchior-model" list="melchior-models" autocomplete="off" spellcheck="false"><datalist id="melchior-models"></datalist>
+        <p class="hint" role="status"></p>
+      </fieldset>
+    </div>
+    <div class="actions"><button id="submit">Consulta i MAGI</button><button id="stop" type="button" hidden>Interrompi</button><p id="problem" role="alert"></p></div>
+  </form>
+
+  <section id="answers" hidden>
+    <article data-unit="casper"><h2>Casper-3</h2><p class="meta"></p><div class="body"></div><p class="notice"></p></article>
+    <article data-unit="balthasar"><h2>Balthasar-2</h2><p class="meta"></p><div class="body"></div><p class="notice"></p></article>
+    <article data-unit="melchior"><h2>Melchior-1</h2><p class="meta"></p><div class="body"></div><p class="notice"></p></article>
+    <article data-unit="synthesis" hidden><h2>Sintesi</h2><p class="meta">Scritta da Claude senza sapere quale modello ha dato ogni risposta</p><div class="body"></div><p class="notice"></p></article>
+  </section>
+</main>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
